@@ -1,1 +1,1 @@
-Welcome to the ConfigurableViewerJSAPI wiki!
+Welcome to the ConfigurableViewerJSAPI wiki! : )
