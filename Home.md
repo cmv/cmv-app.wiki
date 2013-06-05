@@ -1,5 +1,5 @@
 ### Introduction
-The main idea of the viewer it to provide a simple, fast, and configurable javascript viewer. Given the vast and varied use cases for a map viewer, it is impossible to create a single viewer that will meet everyones needs. This viewer aims to be an extensible starting point as well as teach modular, clean coding techniques for creating your own widgets/tools.
+The main idea of the viewer it to provide a simple, fast, and configurable javascript viewer. Given the vast and varied use cases for a map viewers, it is impossible to create a single viewer that will meet everyones needs. This viewer aims to be an extensible starting point as well as teach modular, clean coding techniques for creating your own widgets/tools.
 
 ### Contents
 1. [The file Structure](wiki/The-file-structure).
