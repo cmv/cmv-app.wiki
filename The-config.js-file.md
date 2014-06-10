@@ -1,7 +1,7 @@
 # Viewer configuration file
 
 ## esriConfig Section
-Set and esri confog options you may need such as proxy.
+Set esri config options you may need such as proxy.
 
 ## Map click mode and map options
 
