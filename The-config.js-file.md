@@ -3,7 +3,19 @@
 ## esriConfig Section
 Set esri config options you may need such as proxy.
 
-## Map click mode and map options
+## Map Click Mode and Map Options
+### Default Map Click Mode
+### Map Options
+* set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information
+``` javascript
+mapOptions: {
+   basemap: 'streets',
+   center: [-98, 40],
+   zoom: 5,
+   sliderStyle: 'small'
+}
+```
+
 
 ## Operational layers Section
 
@@ -29,3 +41,24 @@ Widgets can have the following properties:
 	}
 }
 ```
+## Widgets:
+### growler
+### geocoder
+### identify
+### basemaps
+* mode: set to 'agol' to use [ArcGIS Online Basemaps](http://www.esri.com/software/arcgis/arcgisonline/maps/maps-and-map-layers). set to 'custom' to use non-agol basemaps. If using 'custom' define customBasemaps Object in [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
+* basemapsToShow: string name must match id: in customBasemaps Object [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
+
+### scalebar
+### locateButton
+### overviewMap
+### homeButton
+### legend
+### TOC
+### bookmarks
+### draw
+### measure
+### print
+### directions
+### editor
+### streetview
