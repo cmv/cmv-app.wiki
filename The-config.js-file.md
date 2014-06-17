@@ -48,7 +48,22 @@ Widgets can have the following properties:
 ### basemaps
 * mode: set to 'agol' to use [ArcGIS Online Basemaps](http://www.esri.com/software/arcgis/arcgisonline/maps/maps-and-map-layers). set to 'custom' to use non-agol basemaps. If using 'custom' define customBasemaps Object in [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
 * basemapsToShow: string name must match id: in customBasemaps Object [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
-
+``` javascript
+basemaps: {
+   include: true,
+   id: 'basemaps',
+   type: 'domNode',
+   path: 'gis/dijit/Basemaps',
+   srcNodeRef: 'basemapsDijit',
+   options: {
+	map: true,
+	mode: 'agol', //must be either 'agol' or 'custom'
+	title: 'Basemaps',
+	mapStartBasemap: null, //valid options for 'agol' mode: null, 'streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'
+	basemapsToShow: ['streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'] //basemaps to show in menu. If 'agol' mode use valid values from above, if 'custom' mode then define in basmaps dijit and refrence by name here
+   }
+},
+```
 ### scalebar
 ### locateButton
 ### overviewMap
