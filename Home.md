@@ -5,4 +5,4 @@ The main idea of the viewer it to provide a simple, fast, and configurable javas
 1. [The file Structure.](wiki/The-file-structure)
 2. [The config file (config.js).](wiki/The-config.js-file)
 3. [The controller (Controller.js).](wiki/The-controller.js-file)
-4. [Building custom widgets].(wiki/building-custom-widgets)
+4. [Building custom widgets.](wiki/building-custom-widgets)
