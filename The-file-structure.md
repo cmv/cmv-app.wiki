@@ -1,1 +1,53 @@
 The viewer has this structure:
+
+├── css
+├── images
+├── js
+│   ├── dbootstrap
+│   │   └── theme
+│   │       └── dbootstrap
+│   │           └── font
+│   ├── gis
+│   │   ├── dijit
+│   │   │   ├── Basemaps
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── Bookmarks
+│   │   │   │   └── css
+│   │   │   ├── Directions
+│   │   │   │   └── templates
+│   │   │   ├── Draw
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── Find
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── GeoLocation
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── Growler
+│   │   │   │   └── css
+│   │   │   ├── Help
+│   │   │   │   ├── css
+│   │   │   │   └── templates
+│   │   │   ├── Identify
+│   │   │   ├── Print
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── StreetView
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   └── TOC
+│   │   │       ├── css
+│   │   │       ├── images
+│   │   │       └── templates
+│   │   └── plugins
+│   └── viewer
+│       └── templates
+└── proxy
