@@ -1,5 +1,6 @@
 The viewer has this structure:
 
+```
 ├── css
 ├── images
 ├── js
@@ -51,3 +52,4 @@ The viewer has this structure:
 │   └── viewer
 │       └── templates
 └── proxy
+```
