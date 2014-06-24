@@ -140,6 +140,7 @@ directions: {
 	options: {
 		map: true,
 		options: {
+                        // optimize order checkbox appears for end user after 4 or more stops are created
 			routeTaskUrl: 'http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Network/USA/NAServer/Route',
 			routeParams: {
 				directionsLanguage: 'en-US',
