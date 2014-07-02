@@ -6,3 +6,4 @@ The main idea of the viewer it to provide a simple, fast, and configurable javas
 2. [The config file (config.js).](wiki/The-config.js-file)
 3. [The controller (Controller.js).](wiki/The-controller.js-file)
 4. [Building custom widgets.](wiki/building-custom-widgets)
+5. [Syncing your fork](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/wiki/Syncing-your-fork-with-upstream-changes)
