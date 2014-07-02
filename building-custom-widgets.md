@@ -5,5 +5,6 @@ This application has been designed with the the goal of allowing users to config
 2. Add initialization to `controller.js` (widget loader)
 3. Create new widget `/gis/dijit/MyWidget.js`
 4. Create any dependent widget folders (optional) in `/gis/dijit/MyWidget` (templates, css and images)
+
 ##Widget Configuration
-All widgets are configured in config.js. The widget includes inherited parameters as well as your widget specific 'options'.  
+All widgets are configured in config.js. The widget includes inherited parameters as well as your widget specific 'options'.
