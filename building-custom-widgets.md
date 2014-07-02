@@ -24,3 +24,8 @@ Refer to existing widgets to help you build your new widget. The minimum code re
             templateString: template
         });
     });
+
+##Useful Resources
+These links are helpful for those unfamiliar with dijits.
+* [Creating Custom Widgets](http://dojotoolkit.org/documentation/tutorials/1.8/recipes/custom_widget/)
+* [Creating templated widgets](http://dojotoolkit.org/documentation/tutorials/1.8/templated/)
