@@ -11,7 +11,7 @@ All widgets are configured in config.js. The widget includes [inherited properti
 ##Widget Definition
 Create your widget in the folder `/gis/dijit` as _MyWidget.js_
 
-Refer to existing widgets to help you build your new widget. The minimum code required is as follows.
+Refer to existing widgets to help you build your new widget. The skeleton of a widget is as follows.
 
     define([
         "dojo/_base/declare",
