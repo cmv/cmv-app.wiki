@@ -77,35 +77,55 @@ Widgets can have the following properties:
 ## Widgets:
 
 ### basemaps
-#### Example Config Object
+#### Example Config Object to use custom basemaps displayed in the Basemap Gallery
 ``` javascript
+// in \js\viewer\config.js
 basemaps: {
    include: true,
    id: 'basemaps',
    type: 'domNode',
    path: 'gis/dijit/Basemaps',
    srcNodeRef: 'basemapsDijit',
-   options: {
-	   map: true,
-	   
-	   // title used for the drop-down list of basemaps	
-	   title: 'Basemaps',
-
-		//must be either 'agol' or 'custom'
-		mode: 'agol',
-
-		//valid options for 'agol' mode: null, 'streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'
-		mapStartBasemap: null,
-
-		//basemaps to show in menu. If 'agol' mode use valid values from above, if 'custom' mode then define in basmaps dijit and refrence by name here
-		basemapsToShow: ['streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'] 
-   }
-},
+      options: {
+         map: true,
+         mode: 'custom', //must be either 'agol' or 'custom'
+         title: 'Basemaps',
+         mapStartBasemap: null, //valid options for 'agol' mode: null, 'streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'
+         basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3']  //this is the list basemaps to show in the BaseMap Gallery and is defined in basemaps dijit. Reference by name here and must match names in the basemaps dijit
+     }
+}
 ```
-#### Config Options
-* mode: set to 'agol' to use [ArcGIS Online Basemaps](http://www.esri.com/software/arcgis/arcgisonline/maps/maps-and-map-layers). set to 'custom' to use non-agol basemaps. If using 'custom' define customBasemaps Object in [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
-* basemapsToShow: string name must match id: in customBasemaps Object [Basemaps.js](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/Basemaps.js)
-
+``` javascript
+//in js\gis\dijit\Basemaps.js
+var customBasemaps = {
+   BaseMap1: {
+      title: 'My First Basemap', //appears as basemap title in Gallery
+      basemap: new Basemap({
+         id: 'BaseMap1', //this must match in config.js
+         layers: [new BasemapLayer({
+         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+         })]
+      })
+   },
+   BaseMap2: {
+      title: 'My Second Basemap', //appears as basemap title in Gallery
+      basemap: new Basemap({
+         id: 'BaseMap2', //this must match in config.js
+         layers: [new BasemapLayer({
+         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+         })]
+      })
+   },
+   BaseMap3: {
+      title: 'My Third Basemap', //appears as basemap title in Gallery
+      basemap: new Basemap({
+         id: 'BaseMap3', //this must match in config.js
+         layers: [new BasemapLayer({
+         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+         })]
+      })
+   }
+```
 ---
 ### bookmarks
 #### Example Config Object
