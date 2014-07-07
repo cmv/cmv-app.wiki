@@ -9,12 +9,34 @@ Set esri config options you may need such as proxy.
 
 ### Map Options
 * set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information
+
+#### Example mapOptions using a basemap from AcgGIS On-line:
 ``` javascript
 mapOptions: {
    basemap: 'streets',
    center: [-98, 40],
    zoom: 5,
    sliderStyle: 'small'
+}
+```
+#### Example mapOptions using a custom basemap:
+``` javascript
+mapOptions: {
+   basemap: new Basemap({
+        id: 'BaseMap1',
+        layers: [new BasemapLayer({
+	    url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+        })]
+    }),
+    center: new Point({
+        x: 6356023.515330248,
+        y: 1917313.443425702,
+        spatialReference: {
+            wkid: 102642
+        }
+    }),
+    zoom: 5,
+    sliderStyle: 'small'
 }
 ```
 
@@ -78,54 +100,52 @@ Widgets can have the following properties:
 
 ### basemaps
 #### Example Config Object to use custom basemaps displayed in the Basemap Gallery
+
+`config/basemap.js`
 ``` javascript
-// in \js\viewer\config.js
-basemaps: {
-   include: true,
-   id: 'basemaps',
-   type: 'domNode',
-   path: 'gis/dijit/Basemaps',
-   srcNodeRef: 'basemapsDijit',
-      options: {
-         map: true,
-         mode: 'custom', //must be either 'agol' or 'custom'
-         title: 'Basemaps',
-         mapStartBasemap: null, //valid options for 'agol' mode: null, 'streets', 'satellite', 'hybrid', 'topo', 'gray', 'oceans', 'national-geographic', 'osm'
-         basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3']  //this is the list basemaps to show in the BaseMap Gallery and is defined in basemaps dijit. Reference by name here and must match names in the basemaps dijit
-     }
-}
+define([
+    'esri/dijit/Basemap',
+    'esri/dijit/BasemapLayer'
+], function (Basemap, BasemapLayer) {
+    return {
+        map: true,
+        mode: 'custom', //must be either 'agol' or 'custom'
+        title: 'Basemaps',
+        mapStartBasemap: 'BaseMap1',
+        basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3'],  //this is the list basemaps to show in the BaseMap Gallery and is defined in basemaps dijit. Reference by name here and must match names in the basemaps dijit
+        basemaps: {
+            BaseMap1: {
+                title: 'My First Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'BaseMap1',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            },
+            BaseMap2: {
+                title: 'My Second Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'BaseMap2',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            },
+            BaseMap3: {
+                title: 'My Third Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'BaseMap3',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            }
+        }
+    };
+});
 ```
-``` javascript
-//in js\gis\dijit\Basemaps.js
-var customBasemaps = {
-   BaseMap1: {
-      title: 'My First Basemap', //appears as basemap title in Gallery
-      basemap: new Basemap({
-         id: 'BaseMap1', //this must match in config.js
-         layers: [new BasemapLayer({
-         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
-         })]
-      })
-   },
-   BaseMap2: {
-      title: 'My Second Basemap', //appears as basemap title in Gallery
-      basemap: new Basemap({
-         id: 'BaseMap2', //this must match in config.js
-         layers: [new BasemapLayer({
-         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
-         })]
-      })
-   },
-   BaseMap3: {
-      title: 'My Third Basemap', //appears as basemap title in Gallery
-      basemap: new Basemap({
-         id: 'BaseMap3', //this must match in config.js
-         layers: [new BasemapLayer({
-         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
-         })]
-      })
-   }
-```
+
 ---
 ### bookmarks
 #### Example Config Object
