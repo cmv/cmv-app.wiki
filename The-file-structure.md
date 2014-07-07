@@ -4,6 +4,7 @@ The viewer has this structure:
 ├── css
 ├── images
 ├── js
+│   ├── config
 │   ├── dbootstrap
 │   │   └── theme
 │   │       └── dbootstrap
