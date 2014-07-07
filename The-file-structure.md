@@ -36,7 +36,6 @@ The viewer has this structure:
 │   │   │   ├── Help
 │   │   │   │   ├── css
 │   │   │   │   └── templates
-│   │   │   ├── Identify
 │   │   │   ├── Print
 │   │   │   │   ├── css
 │   │   │   │   ├── images
