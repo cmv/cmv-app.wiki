@@ -27,6 +27,8 @@ The viewer has this structure:
 │   │   │   │   ├── css
 │   │   │   │   ├── images
 │   │   │   │   └── templates
+|   |   |   |── FloatingTitlePane
+│   │   │   │   └── css
 │   │   │   ├── GeoLocation
 │   │   │   │   ├── css
 │   │   │   │   ├── images
