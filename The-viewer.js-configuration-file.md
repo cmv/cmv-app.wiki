@@ -8,9 +8,9 @@ Set esri config options you may need such as proxy.
 ---
 
 ### Map Options
-* set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information
+* set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information. 
 
-#### Example mapOptions using a basemap from AcgGIS On-line:
+#### Example mapOptions using a basemap from ArcGIS Online:
 ``` javascript
 mapOptions: {
    basemap: 'streets',
@@ -23,7 +23,7 @@ mapOptions: {
 ``` javascript
 mapOptions: {
    basemap: new Basemap({
-        id: 'BaseMap1',
+        id: 'basemap1',
         layers: [new BasemapLayer({
 	    url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
         })]
@@ -42,7 +42,7 @@ mapOptions: {
 
 ---
 ## Operational layers Section
-
+Layers to load on top of the basemap. See [Class: Layer] (https://developers.arcgis.com/javascript/jsapi/layer-amd.html) for more information on types of layers and [Layer options] (https://developers.arcgis.com/javascript/jsapi/layer-amd.html#layer1).
 
 ---
 ## Widget section
@@ -53,9 +53,11 @@ Widgets can have the following properties:
 	include: true,
 	
 	//can be: floating, titlePane, map, domNode, invisible
-	type: 'titlePane', 
+	type: 'titlePane',
+       // titlePane type can undock from sidebar allowing user to position widget within browser 
+        canFloat: true
 
-	//class file path
+	//class file path to the widget
 	path: 'gis/dijit/Print',
 	
 	//id for widget must be unique
@@ -67,7 +69,7 @@ Widgets can have the following properties:
 	//if titlePane, will be open or closed by default
 	open: false,
 	
-	//if titlePane, the order in the sidebar
+	//if titlePane type, the order in the sidebar when application is first opened
 	position: 5,
 	
 	//the dom node id to place the widget in for type domNode
@@ -106,18 +108,21 @@ Widgets can have the following properties:
 define([
     'esri/dijit/Basemap',
     'esri/dijit/BasemapLayer'
-], function (Basemap, BasemapLayer) {
+    'esri/layers/osm'
+], function (Basemap, BasemapLayer, osm) {
     return {
         map: true,
         mode: 'custom', //must be either 'agol' or 'custom'
         title: 'Basemaps',
+        // use this as the start basemap when application first opens
         mapStartBasemap: 'BaseMap1',
-        basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3'],  //this is the list basemaps to show in the BaseMap Gallery and is defined in basemaps dijit. Reference by name here and must match names in the basemaps dijit
+        //this is the list of basemaps to show in the BaseMap Gallery.
+        basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3'],  
         basemaps: {
             BaseMap1: {
                 title: 'My First Basemap', //appears as basemap title in Gallery
                 basemap: new Basemap({
-                    id: 'BaseMap1',
+                    id: 'basemap1',
                     layers: [new BasemapLayer({
                         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
                     })]
@@ -126,7 +131,7 @@ define([
             BaseMap2: {
                 title: 'My Second Basemap', //appears as basemap title in Gallery
                 basemap: new Basemap({
-                    id: 'BaseMap2',
+                    id: 'basemap2',
                     layers: [new BasemapLayer({
                         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
                     })]
@@ -135,7 +140,7 @@ define([
             BaseMap3: {
                 title: 'My Third Basemap', //appears as basemap title in Gallery
                 basemap: new Basemap({
-                    id: 'BaseMap3',
+                    id: 'basemap3',
                     layers: [new BasemapLayer({
                         url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
                     })]
@@ -148,25 +153,11 @@ define([
 
 ---
 ### bookmarks
-#### Example Config Object
-``` javascript
-bookmarks: {
-	include: true,
-	id: 'bookmarks',
-	type: 'titlePane',
-	path: 'gis/dijit/Bookmarks',
-	title: 'Bookmarks',
-	open: false,
-	position: 2,
-	options: {
-		map: true,
-		editable: true
-	}
-},
-```
-
+Predefined list can of bookmarks can appear in the widget or user can add own bookmarks.
+Modify `\config\bookmark.js` to create predefined list for user.
 ---
 ### directions
+Optimize order checkbox appears for end user after 4 or more stops are created
 #### Example Config Object
 ``` javascript
 directions: {
@@ -180,8 +171,7 @@ directions: {
 	options: {
 		map: true,
 		options: {
-                        // optimize order checkbox appears for end user after 4 or more stops are created
-			routeTaskUrl: 'http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Network/USA/NAServer/Route',
+                        routeTaskUrl: http://sampleserver3.arcgisonline.com/ArcGIS/rest/services/Network/USA/NAServer/Route',
 			routeParams: {
 				directionsLanguage: 'en-US',
 				directionsLengthUnits: units.MILES
@@ -245,114 +235,30 @@ editor: {
 
 ---
 ### find
-The Find widget uses the [FindTask] (https://developers.arcgis.com/javascript/jsapi/findtask-amd.html) to search multiple layers in a Map Service.
-
 The search can be conducted on:
 * a single field of a single layer
 * many fields of a layer
 * or on many fields of many layers
 
-#### Example Config Object
-``` javascript
-find: {
-    include: true,
-    id: 'find',
-    type: 'titlePane',
-    path: 'gis/dijit/Find',
-    title: 'Search',
-    open: false,
-    position: 0,
-    options: {
-        map: true,
-        queries: [
-            {
-                description: 'Find A Public Safety Location By Name',
-                url: 'http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/PublicSafety/PublicSafetyOperationalLayers/MapServer',
-                layerIds: [1,2,3,4,5,6,7],
-                searchFields: ['FDNAME, PDNAME', 'NAME', 'RESNAME'],
-                minChars: 2
-           },
-           {
-                description: 'Find Incident By Code/Description',
-                url: 'http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/PublicSafety/PublicSafetyOperationalLayers/MapServer',
-                layerIds: [15,17,18],
-                searchFields: ['FCODE','DESCRIPTION'],
-                minChars: 4
-            }
-        ]
-    }
-},
-```
-#### Config Options
-The following options can be passed to the widget:
-* queries _(required)_ - an array of search queries that the widget will display . If only one query is in the array, no drop-down list of queries will be displayed. Each query has the following
+Modify `\config\find.js` to query layers.
+#### Example layer to query
 ``` javascript
 {
-    // A description for the query that would appear in the drop-down list of available queries
-    description: 'Find A Public Safety Location By Name',
-    
-    // URL to the ArcGIS Server REST resource that represents a map service. _(required)_
-    url: 'http://sampleserver1.arcgisonline.com/ArcGIS/rest/services/PublicSafety/PublicSafetyOperationalLayers/MapServer',
-    
-    //The layers to perform the find operation on. _(required)_
-    layerIds: [1,2,3,4,5,6,7],
-    
-    // The names of the fields of a layer to search. _(required)_
-    searchFields: ['FDNAME, PDNAME', 'NAME', 'RESNAME'],
-    
-    // minimum number of characters that the user must enter before the search is performed _(optional)_
-    minChars: 2,
-
-    // Whether to show the resulting features in a grid in the sidebar. _(optional)_ default is true
-    hideGrid: true
-},
+   // description value will appear in the drop-down list and sets the url used to query the map service
+   description: 'Electric',
+   url: 'http://ServerName/arcgis/rest/services/MapServiceName/MapServer',
+   // layerIds are the layers in the map service you want to query   
+   layerIds: [0,1,2,3,4,5,6],
+   // fields in layerIds to search upon
+   searchFields: ['OWNER', 'BILLINGGROUP', 'INSTALL_NUM', 'POLENUMBER', 'STREETADDRESS', 'DEVICEID'],
+   // minimum number of characters the user is required to enter before Find widget will search
+   minChars: 2
+}
 ```
-
-* outputSpatialReference _(optional)_ - the Spatial Reference WKID that your application is expecting the features to be returned in. default is 4326
-``` javascript
-outputSpatialReference: 4326,
-```
-* symbols _(optional)_ - the symbology used to render the features on the map. If no symbololgy is provided in the configuration, the default symbology for that feature type is used. The default symbology for points, polylines and polygons is:
-``` javascript
-symbols: {
-    point: {
-        type: 'esriSMS',
-        style: 'esriSMSCircle',
-        size: 25,
-        color: [0, 255, 255, 255],
-        angle: 0,
-        xoffset: 0,
-        yoffset: 0,
-        outline: {
-            type: 'esriSLS',
-            style: 'esriSLSSolid',
-            color: [0, 0, 0, 255],
-            width: 2
-        }
-    },
-    polyline: {
-        type: 'esriSLS',
-        style: 'esriSLSSolid',
-        color: [0, 0, 255, 255],
-        width: 3
-    },
-    polygon: {
-        type: 'esriSFS',
-        style: 'esriSFSSolid',
-        color: [0, 255, 255, 32],
-        outline: {
-            type: 'esriSLS',
-            style: 'esriSLSSolid',
-            color: [0, 255, 255, 255],
-            width: 3
-        }
-    }
-},
-```
-
 ---
 ### geocoder
-#### Example Config Object
+You can use the default ArcGIS [Class : Geocoder] (https://developers.arcgis.com/javascript/jsapi/geocoder-amd.html) or a custom geocoder
+#### Example Config Object for default Geocoder
 ``` javascript
 geocoder: {
 	include: true,
@@ -366,7 +272,26 @@ geocoder: {
 	}
 },
 ```
-
+#### Example Config Object for custom Geocoder
+``` javascript
+geocoder: {
+   include: true,
+   id: 'geocoder',
+   type: 'domNode',
+   path: 'esri/dijit/Geocoder',
+   srcNodeRef: 'geocodeDijit',
+   options: {
+      map: true,
+      arcgisGeocoder: false,
+      autoComplete: true,
+      zoomScale: 1000,
+      geocoders: [{ 
+        url: 'http://ServerName/arcgis/rest/services/GeocoderName/GeocodeServer',
+        name: 'GeocoderName'
+      }]
+   }
+}
+```
 ---
 ### growler
 #### Example Config Object
@@ -408,19 +333,16 @@ homeButton: {
 
 ---
 ### identify
+Modify `\config\identify.js' if you want a utilize [PopupTemplate] (https://developers.arcgis.com/javascript/jsapi/popuptemplate-amd.html)
 #### Example Config Object
 ``` javascript
 identify: {
-	include: true,
-	id: 'identify',
-	type: 'invisible',
-	path: 'gis/dijit/identify',
-	options: {
-		map: true,
-		mapClickMode: true,
-		identifyTolerance: 5
-	}
-},
+   include: true,
+   id: 'identify',
+   type: 'invisible',
+   path: 'gis/dijit/Identify',
+   options: 'config/identify'
+			},
 ```
 
 ---
@@ -444,27 +366,30 @@ legend: {
 
 ---
 ### locateButton
+Centers map to user's location. Can suppress GPS data that can appear in a [InfoTemplate] (https://developers.arcgis.com/javascript/jsapi/infotemplate-amd.html)
 #### Example Config Object
 ``` javascript
 locateButton: {
-	include: true,
-	id: 'locateButton',
-	type: 'domNode',
-	path: 'gis/dijit/LocateButton',
-	srcNodeRef: 'locateButton',
-	options: {
-		map: true,
-		highlightLocation: true,
-		useTracking: true,
-		geolocationOptions: {
-			maximumAge: 0,
-			timeout: 15000,
-			enableHighAccuracy: true
-		}
-	}
-},
+   include: true,
+   id: 'locateButton',
+   type: 'domNode',
+   path: 'gis/dijit/LocateButton',
+   srcNodeRef: 'locateButton',
+   options: {
+      map: true,
+      // show GPS data in a InfoTemplate
+      publishGPSPosition: true,
+      highlightLocation: true,
+      // move map when new GPS location is obtained
+      useTracking: true,
+      geolocationOptions: {
+         maximumAge: 0,
+         timeout: 15000,
+         enableHighAccuracy: true
+      }
+   }
+}
 ```
-
 ---
 ### measure
 #### Example Config Object
@@ -497,6 +422,7 @@ overviewMap: {
 	path: 'esri/dijit/OverviewMap',
 	options: {
 		map: true,
+               // location overview map will appear on Map object 
 		attachTo: 'bottom-right',
 		color: '#0000CC',
 		height: 100,
@@ -533,6 +459,7 @@ print: {
 
 ---
 ### scalebar
+See [Class : Scalebar] (https://developers.arcgis.com/javascript/jsapi/scalebar-amd.html) for parameters
 #### Example Config Object
 ``` javascript
 scalebar: {
