@@ -20,6 +20,7 @@ mapOptions: {
 }
 ```
 #### Example mapOptions using a custom basemap:
+In the `define()` add references to `'esri/dijit/Basemap'` and `'esri/dijit/BasemapLayer'`
 ``` javascript
 mapOptions: {
    basemap: new Basemap({
