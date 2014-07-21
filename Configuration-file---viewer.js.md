@@ -98,16 +98,22 @@ Widgets can have the following properties:
 	}
 }
 ```
+---
 ## Widgets:
 
 ### basemaps
 You can choose to display the basemap widget in the application by setting `include: true` in `config\viewer.js`. To set the list of basemaps to appear in the widget modify `config\basemap.js`
 
+***
 
----
+
+
 ### bookmarks
 A Bookmark represents individual spatial locations of a geographic area. You can use bookmarks to highlight areas on your map you want the user to quickly see. A predefined list of bookmarks can appear in the widget or you may allow the user to add their own bookmarks. Modify `\config\bookmark.js` to create a predefined list for the user. In 'config\viewer.js' you can choose to display the widget as well set the option to allow the user to edit bookmarks.
----
+
+***
+
+
 ### directions
 Optimize order checkbox appears for end user after 4 or more stops are created
 #### Example Config Object
@@ -193,20 +199,7 @@ The search can be conducted on:
 * or on many fields of many layers
 
 Modify `\config\find.js` to query layers.
-#### Example layer to query
-``` javascript
-{
-   // description value will appear in the drop-down list and sets the url used to query the map service
-   description: 'Electric',
-   url: 'http://ServerName/arcgis/rest/services/MapServiceName/MapServer',
-   // layerIds are the layers in the map service you want to query   
-   layerIds: [0,1,2,3,4,5,6],
-   // fields in layerIds to search upon
-   searchFields: ['OWNER', 'BILLINGGROUP', 'INSTALL_NUM', 'POLENUMBER', 'STREETADDRESS', 'DEVICEID'],
-   // minimum number of characters the user is required to enter before Find widget will search
-   minChars: 2
-}
-```
+
 ---
 ### geocoder
 You can use the default ArcGIS [Class : Geocoder] (https://developers.arcgis.com/javascript/jsapi/geocoder-amd.html) or a custom geocoder
