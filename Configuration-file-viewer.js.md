@@ -105,7 +105,7 @@ Widgets can have the following properties:
 ### basemaps
 You can choose to display the basemap widget in the application by setting `include: true` in `config\viewer.js`. To set the list of basemaps to appear in the widget modify `config\basemap.js`
 
-More details about the basemap widget can be found [here](wiki/Configuration-file-basemaps.js).
+More details about the basemap widget can be found [here](Configuration-file-basemaps.js).
 ***
 
 
@@ -202,7 +202,7 @@ The search can be conducted on:
 
 Modify `\config\find.js` to query layers.
 
-More details about the find widget can be found [here](wiki/Configuration-file-find.js).
+More details about the find widget can be found [here](Configuration-file-find.js).
 
 ---
 ### geocoder
