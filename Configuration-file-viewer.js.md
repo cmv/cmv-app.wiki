@@ -57,6 +57,10 @@ Widgets can have the following properties:
 	type: 'titlePane',
        // titlePane type can undock from sidebar allowing user to position widget within browser 
         canFloat: true
+      
+       //if titlePane type, additional pane locations are available: top, right, bottom
+       //uncomment panes:{} section
+       placeAt: 'right'
 
 	//class file path to the widget
 	path: 'gis/dijit/Print',
