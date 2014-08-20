@@ -210,40 +210,50 @@ More details about the find widget can be found [here](Configuration-file-find.j
 
 ---
 ### geocoder
-You can use the default ArcGIS [Class : Geocoder] (https://developers.arcgis.com/javascript/jsapi/geocoder-amd.html) or a custom geocoder
+You can use the default ArcGIS [Class:Geocoder] (https://developers.arcgis.com/javascript/jsapi/geocoder-amd.html) or a custom geocoder
 #### Example Config Object for default Geocoder
 ``` javascript
 geocoder: {
-	include: true,
-	id: 'geocoder',
-	type: 'domNode',
-	path: 'esri/dijit/Geocoder',
-	srcNodeRef: 'geocodeDijit',
-	options: {
-		map: true,
-		autoComplete: true
-	}
+    include: true,
+    id: 'geocoder',
+    type: 'domNode',
+    path: 'esri/dijit/Geocoder',
+    srcNodeRef: 'geocodeDijit',
+    options: {
+        map: true,
+        mapRightClickMenu: true,
+        geocoderOptions: {
+          autoComplete: true,
+          arcgisGeocoder: {
+             placeholder: 'Enter an address or place'
+          }
+        }
+    }
 },
 ```
 #### Example Config Object for custom Geocoder
 ``` javascript
 geocoder: {
-   include: true,
-   id: 'geocoder',
-   type: 'domNode',
-   path: 'esri/dijit/Geocoder',
-   srcNodeRef: 'geocodeDijit',
-   options: {
-      map: true,
-      arcgisGeocoder: false,
-      autoComplete: true,
-      zoomScale: 1000,
-      geocoders: [{ 
-        url: 'http://ServerName/arcgis/rest/services/GeocoderName/GeocodeServer',
-        name: 'GeocoderName'
-      }]
-   }
-}
+	include: true,
+	id: 'geocoder',
+	type: 'domNode',
+	path: 'gis/dijit/Geocoder',
+	srcNodeRef: 'geocodeDijit',
+	options: {
+		map: true,
+		mapRightClickMenu: true,
+		geocoderOptions: {
+			autoComplete: true,
+			arcgisGeocoder: true, //if true a pick list showing custom geocoder below and ESRI's will appear in the widget
+				zoomScale: 1000,
+				placeholder: 'Search for an address',
+				// name below will appear in widget pick list if arcgisGeocoder:true
+				geocoders: [{ url: 'http://ServerName/arcgis/rest/services/GeocodeServiceName/GeocodeServer',
+					  name: 'My Address Points'
+			   }]
+		}
+	}
+},
 ```
 ---
 ### growler
