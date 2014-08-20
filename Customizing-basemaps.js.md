@@ -98,9 +98,33 @@ define([
 
 1. The first BasemapLayer added in a Basemap will define the scales or levels of detail.
 
-2. To mashup multiple tiled services the scales from both services must be the same.
+2. To mashup multiple tiled services the scales or levels of detail from both services must be the same.
 
-3. If your tiled services have scales or levels of detail that go in beyond the Esri scales you can still take advantage of those scales albeit with a little more customization.
+3. If your tiled services have scales or levels of detail that go in beyond the Esri scales, you can still take advantage of those scales but continue using Esri basemap services albeit with a little more customization.
 
 
  ### Zooming in beyond Esri default scales or levels of detail.
+ 
+ **There might be multiple ways to do this so if there are other examples please share. But here is one example.**
+
+ i) Create a map service and set it to your caching scales, but choose the option to generate tiles manually
+
+ ii) This will publish a service with your scales or levels of detail. While it appears like a cache service     there was no time spent creating the tiles. It is merely being used to define your scales or levels of detail.
+
+ iii) In this example, the service defining scales or levels of detail is called **LODS**. Notice it is the first service defined in Basemap as a BasemapLayer. Therefore the streets Basemap should assume the scales or levels of detail of the **LODS** service. Although we still need to make some other customizations to ``` viewer.js ```.
+ 
+ ```javascript
+ streets: {
+                title: 'Clermont County Streets',
+                basemap: new Basemap({
+                    id: 'streets',
+                    layers: [new BasemapLayer({
+                        url: 'http://maps.clermontauditor.org/arcgis/rest/services/WMAS/LODS/MapServer'
+                    }), new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer'
+                    }), new BasemapLayer({
+                        url: 'http://maps.clermontauditor.org/arcgis/rest/services/WMAS/Streetmap/MapServer'
+                    })]
+                })
+            },
+ ```
