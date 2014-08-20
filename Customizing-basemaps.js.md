@@ -43,11 +43,11 @@ streets: {
             },
 ```
 
-**Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function. An example of this might be done is below.
+**Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function. An example of how this might be done is below.
 
 #### Example configuration to use custom basemaps displayed in the Basemap Gallery
 
-``` javascript
+```javascript
 define([
     'esri/dijit/Basemap',
     'esri/dijit/BasemapLayer'
