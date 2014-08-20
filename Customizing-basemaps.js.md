@@ -103,16 +103,18 @@ define([
 3. If your tiled services have scales or levels of detail that go in beyond the Esri scales, you can still take advantage of those scales but continue using Esri basemap services albeit with a little more customization.
 
 
- ### Zooming in beyond Esri default scales or levels of detail.
+## Zooming in beyond Esri default scales or levels of detail.
  
- **There might be multiple ways to do this so if there are other examples please share. But here is one example.**
+**There might be multiple ways to do this so if there are other examples please share. But here is one example.**
 
- i) Create a map service and set it to your caching scales, but choose the option to generate tiles manually
+* Create a map service and enable caching using your scales, but choose the option to generate tiles manually.
 
- ii) This will publish a service with your scales or levels of detail. While it appears like a cache service     there was no time spent creating the tiles. It is merely being used to define your scales or levels of detail.
+* This will publish a service with your scales or levels of detail. While it appears like a cache service     there was no time spent creating the tiles. It is merely being used to define your scales or levels of detail.
 
- iii) In this example, the service defining scales or levels of detail is called **LODS**. Notice it is the first service defined in Basemap as a BasemapLayer. Therefore the streets Basemap should assume the scales or levels of detail of the **LODS** service. Although we still need to make some other customizations to ``` viewer.js ```.
+* In this example, the service defining scales or levels of detail is called **LODS**. Notice it is the first service defined in Basemap as a BasemapLayer. Therefore the streets Basemap should assume the scales or levels of detail of the **LODS** service. Although we still need to make some other customizations.
  
+``` basemaps.js ```
+
  ```javascript
  streets: {
                 title: 'Clermont County Streets',
@@ -128,3 +130,59 @@ define([
                 })
             },
  ```
+
+* By design the template is built to work with Esri basemaps. So the first basemap which gets loaded in the ``` viewer.js ``` file is **streets**. So even if you follow the above steps in ``` basemaps.js ``` the scales will not be honored until some customizations are made to **viewer.js**.
+
+* Around line 23 look for the block of code below. This is what you will need to customize so your scales or levels of detail will be honored when the application loads.
+
+``` viewer.js ```
+
+```javascript
+		mapOptions: {
+			basemap: 'streets',
+			center: [-96.59179687497497, 39.09596293629694],
+			zoom: 5,
+			sliderStyle: 'small'
+		},
+```
+
+* You will need to create a Basemap and add a BasemapLayer which references your scales.
+
+  * You must define or add 2 references for this example ```'esri/dijit/Basemap'``` & ```'esri/dijit/BasemapLayer'```
+
+  * Your define statement might look like the code below, around line 7 ``` viewer.js```
+
+```javascript
+define(['esri/InfoTemplate',
+        'esri/units',
+        'esri/geometry/Extent',
+        'esri/config',
+        'esri/tasks/GeometryService',
+        'esri/dijit/Basemap',
+        'esri/dijit/BasemapLayer'],
+```
+
+  * Next add references in your function, around line 14 ``` viewer.js```
+
+```javascript
+function (a, b, c, d, e, Basemap, BasemapLayer) {
+```
+
+  * Next create your basemap as shown below, around line 18 ``` viewer.js```
+
+```javascript
+ mapOptions: {
+                    basemap: new Basemap({
+                        layers: [new BasemapLayer({
+                            url: 'http://maps.clermontauditor.org/arcgis/rest/services/WMAS/LODS/MapServer'
+                        })]
+                    }),
+                    center: [-84.138794, 39.055701],
+                    zoom: 11,
+                    sliderStyle: 'small'
+                },
+```
+
+  * The above code will ensure the application assumes your scales or level of detail when it loads.
+
+  * You might notice the map looks blank when the application initially loads because the service being loaded  was an empty cache. Once the application assumes the scales it will then load your custom basemaps.
