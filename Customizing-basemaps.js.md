@@ -1,6 +1,6 @@
 This file comes with the standard Esri basemaps already configured to work with the application. Should you want to use your own custom basemaps or mash them up with Esri basemaps there are a couple of ways to do this.
 
-# Getting Started with custom basemaps
+### Getting Started with custom basemaps
 1. At line 9 change mode from 'agol' to 'custom' `mode: 'custom',`
 
 2. At line 21 add ``` /* ``` just before streets should look like this ``` /*streets: { ```
@@ -9,7 +9,7 @@ This file comes with the standard Esri basemaps already configured to work with 
 
 4. Everything between streets should now appear as a comment block.
 
-# Implementing your custom basemaps
+###  Implementing your custom basemaps
 1. Uncomment the section of code for custom basemaps
 
  a) At line 47 delete ``` /* ```
@@ -34,4 +34,7 @@ streets: {
 
 **Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function.
 
-3. To understand the different parameters or options available to you, for further customizing your basemaps please refer to  the [ArcGIS API for Javascript -- BasemapLayer](https://developers.arcgis.com/javascript/jsapi/basemaplayer-amd.html).
+### What Options Do You Have?
+1. In an effort to not duplicate documentation it is strongly recommended you become familiar with the ArcGIS API for Javascript.
+
+2. To understand the different parameters or options available to you, for further customizing your basemaps please refer to  the [ArcGIS API for Javascript -- BasemapLayer](https://developers.arcgis.com/javascript/jsapi/basemaplayer-amd.html).
