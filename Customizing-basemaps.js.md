@@ -93,3 +93,14 @@ define([
     };
 });
 ```
+
+## Advanced Topics
+
+1. The first BasemapLayer added in a Basemap will define the scales or levels of detail.
+
+2. To mashup multiple tiled services the scales from both services must be the same.
+
+3. If your tiled services have scales or levels of detail that go in beyond the Esri scales you can still take advantage of those scales albeit with a little more customization.
+
+
+ ### Zooming in beyond Esri default scales or levels of detail.
