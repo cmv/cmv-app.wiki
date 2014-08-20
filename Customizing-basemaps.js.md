@@ -1,5 +1,14 @@
 This file comes with the standard Esri basemaps already configured to work with the application. Should you want to use your own custom basemaps or mash them up with Esri basemaps there are a couple of ways to do this.
 
+### What Options Are Available?
+1. In an effort to not duplicate documentation it is strongly recommended you become familiar with the ArcGIS API for Javascript.
+
+2. To understand the different parameters or options available to you. 
+
+ a) For further customizing your Basemap please refer to  the [ArcGIS API for Javascript -- Basemap](https://developers.arcgis.com/javascript/jsapi/basemap-amd.html).
+
+ b) For further customizing your BasemapLayer please refer to the [ArcGIS API for Javascript -- BasemapLayer](https://developers.arcgis.com/javascript/jsapi/basemaplayer-amd.html).
+
 ### Getting Started with custom basemaps
 1. At line 9 change mode from 'agol' to 'custom' `mode: 'custom',`
 
@@ -8,6 +17,8 @@ This file comes with the standard Esri basemaps already configured to work with 
 3. At line 44 add ``` */ ``` just after the curly brace, should look like this ``` }*/ ```
 
 4. Everything between streets should now appear as a comment block.
+
+5. **It is recommended when getting started to not delete code right away. By commenting the code you have something you can refer back to.**
 
 ###  Implementing your custom basemaps
 1. Uncomment the section of code for custom basemaps
@@ -32,9 +43,53 @@ streets: {
             },
 ```
 
-**Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function.
+**Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function. An example of this might be done is below.
 
-### What Options Do You Have?
-1. In an effort to not duplicate documentation it is strongly recommended you become familiar with the ArcGIS API for Javascript.
+#### Example configuration to use custom basemaps displayed in the Basemap Gallery
 
-2. To understand the different parameters or options available to you, for further customizing your basemaps please refer to  the [ArcGIS API for Javascript -- BasemapLayer](https://developers.arcgis.com/javascript/jsapi/basemaplayer-amd.html).
+``` javascript
+define([
+    'esri/dijit/Basemap',
+    'esri/dijit/BasemapLayer'
+    'esri/layers/osm'
+], function (Basemap, BasemapLayer, osm) {
+    return {
+        map: true,
+        mode: 'custom', //must be either 'agol' or 'custom'
+        title: 'Basemaps',
+        // use this as the start basemap when application first opens
+        mapStartBasemap: 'BaseMap1',
+        //this is the list of basemaps to show in the BaseMap Gallery.
+        basemapsToShow: ['BaseMap1', 'BaseMap2','BaseMap3'],  
+        basemaps: {
+            BaseMap1: {
+                title: 'My First Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'basemap1',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            },
+            BaseMap2: {
+                title: 'My Second Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'basemap2',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            },
+            BaseMap3: {
+                title: 'My Third Basemap', //appears as basemap title in Gallery
+                basemap: new Basemap({
+                    id: 'basemap3',
+                    layers: [new BasemapLayer({
+                        url: 'http://ServerName/arcgis/rest/services/BaseMapName/MapServer'
+                    })]
+                })
+            }
+        }
+    };
+});
+```
