@@ -7,6 +7,21 @@ Set esri config options you may need such as proxy.
 ### Default Map Click Mode
 ---
 
+### Important Chrome Browser Tweak
+If you notice or experience the map or the application flashing while zooming in & out, or panning here is a workaround.
+
+In ``` config/viewer.js ``` under Map Options add **navigationMode: 'classic'**
+
+Example
+```javascript
+            navigationMode: 'classic',
+            center: [-84.138794, 39.055701],
+            zoom: 11,
+            sliderStyle: 'small'
+```
+
+Here is a [link](https://developers.arcgis.com/javascript/jsapi/map-amd.html#navigationmode) to the ArcGIS Javascript API docs for a more detailed explanation.
+
 ### Map Options
 * set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information. 
 
