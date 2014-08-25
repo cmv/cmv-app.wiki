@@ -345,6 +345,7 @@ legend: {
 
 ---
 ### locateButton
+This widget is a wrapper around [LocateButton] (https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/blob/master/viewer/js/gis/dijit/LocateButton.js)
 Centers map to user's location. Can suppress GPS data that can appear in a [InfoTemplate] (https://developers.arcgis.com/javascript/jsapi/infotemplate-amd.html)
 #### Example Config Object
 ``` javascript
@@ -356,6 +357,7 @@ locateButton: {
    srcNodeRef: 'locateButton',
    options: {
       map: true,
+      scale: 2400 /* https://developers.arcgis.com/javascript/jsapi/locatebutton-amd.html#scale */
       // show GPS data in a InfoTemplate
       publishGPSPosition: true,
       highlightLocation: true,
