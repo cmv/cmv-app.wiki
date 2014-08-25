@@ -29,7 +29,11 @@ The viewer has this structure:
 │   │   │   │   └── templates
 |   |   |   |── FloatingTitlePane
 │   │   │   │   └── css
-│   │   │   ├── GeoLocation
+│   │   │   ├── Geocoder
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+|   |   |   ├── GeoLocation
 │   │   │   │   ├── css
 │   │   │   │   ├── images
 │   │   │   │   └── templates
@@ -37,6 +41,15 @@ The viewer has this structure:
 │   │   │   │   └── css
 │   │   │   ├── Help
 │   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── Identify
+│   │   │   │   ├── css
+│   │   │   │   ├── images
+│   │   │   │   └── templates
+│   │   │   ├── MapInfo
+│   │   │   │   ├── css
+│   │   │   │   ├── images
 │   │   │   │   └── templates
 │   │   │   ├── Print
 │   │   │   │   ├── css
