@@ -1,4 +1,5 @@
 # Viewer configuration file
+The file can be found here `\viewer\js\config\viewer.js` Use this file to configure CMV and "Make it your own".
 
 ### esriConfig Section
 Set esri config options you may need such as proxy
