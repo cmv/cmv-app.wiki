@@ -1,16 +1,24 @@
 # Viewer configuration file
 
-## esriConfig Section
-Set esri config options you may need such as proxy.
+### esriConfig Section
+Set esri config options you may need such as proxy
 
-## Map Click Mode and Map Options
+
+### Set Page Title, Header and Subheader
+In CMV v1.3.0 you can modify `viewer/js/config/viewer.js` to override the default settings in `viewer/index.html` 
+
+In `return{}` add 
+``` javascript
+titles: {header: 'Yours', subHeader: 'Mine!', pageTitle: 'Ours'},
+```
+This offers flexibility if you want to deploy more than one CMV on your site by using a url to call different configs within different `viewer.js` files. For example http://YourServerName/viewer/?config=viewer2 to load a separate config file in config folder or to a completely different folder http://YourServerName/viewer/?config=./js/newconfig/viewer.js
+
 ### Default Map Click Mode
----
 
 ### Map Options
 * set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information.
 
-### Important Chrome Browser Tweak
+#### Important Chrome Browser Tweak
 If you notice or experience the map or the application flashing while zooming in & out, or panning here is a workaround.
 
 In ``` config/viewer.js ``` under Map Options add ```navigationMode: 'classic'```
@@ -27,7 +35,7 @@ mapOptions: {
 Here is a [link](https://developers.arcgis.com/javascript/jsapi/map-amd.html#navigationmode) to the ArcGIS Javascript API docs for a more detailed explanation.
  
 
-#### Example mapOptions using a basemap from ArcGIS Online:
+#### Example: mapOptions using a basemap from ArcGIS Online:
 ``` javascript
 mapOptions: {
    basemap: 'streets',
@@ -36,7 +44,7 @@ mapOptions: {
    sliderStyle: 'small'
 }
 ```
-#### Example mapOptions using a custom basemap:
+#### Example: mapOptions using a custom basemap:
 In the `define()` add references to `'esri/dijit/Basemap'`, `'esri/dijit/BasemapLayer'` and `'esri/geometry/Point'`
 ``` javascript
 mapOptions: {
@@ -260,7 +268,7 @@ geocoder: {
 		mapRightClickMenu: true,
 		geocoderOptions: {
 			autoComplete: true,
-			arcgisGeocoder: true, //if true a pick list showing custom geocoder below and ESRI's will appear in the widget
+			arcgisGeocoder: true, //if true a pick list showing your custom geocoder below and the ESRI widget will appear for the end user to select
 				zoomScale: 1000,
 				placeholder: 'Search for an address',
 				// name below will appear in widget pick list if arcgisGeocoder:true
@@ -477,6 +485,7 @@ streetview: {
 
 ---
 ### TOC
+The TOC widget was replaced by the LayerControl widget at v1.3.0 but is still available
 #### Example Config Object
 ``` javascript
 TOC: {
