@@ -1,4 +1,4 @@
-This file comes with the standard Esri basemaps already configured to work with the application. Should you want to use your own custom basemaps or mash them up with Esri basemaps there are a couple of ways to do this.
+This file comes with the standard ESRI basemaps already configured to work with the application. Should you want to use your own custom basemaps or mash them up with ESRI basemaps there are a couple of ways to do this.
 
 ### What Options Are Available?
 1. In an effort to not duplicate documentation it is strongly recommended you become familiar with the ArcGIS API for Javascript.
@@ -10,26 +10,95 @@ This file comes with the standard Esri basemaps already configured to work with 
  b) For further customizing your BasemapLayer please refer to the [ArcGIS API for Javascript -- BasemapLayer](https://developers.arcgis.com/javascript/jsapi/basemaplayer-amd.html).
 
 ### Getting Started with custom basemaps
-1. At line 9 change mode from 'agol' to 'custom' `mode: 'custom',`
+1. In the file `\viewer\js\config\basemaps.js` change `mode: 'agol',` to `mode: 'custom',`
 
-2. At line 21 add ``` /* ``` just before streets should look like this ``` /*streets: { ```
-
-3. At line 44 add ``` */ ``` just after the curly brace, should look like this ``` }*/ ```
-
-4. Everything between streets should now appear as a comment block.
-
-5. **It is recommended when getting started to not delete code right away. By commenting the code you have something you can refer back to.**
+2. Block Comment the preconfigured AGOL basemaps so you can use your custom basemaps. 
+``` javascript
+/*streets: {
+                title: 'Streets'
+            },
+            satellite: {
+                title: 'Satellite'
+            },
+            hybrid: {
+                title: 'Hybrid'
+            },
+            topo: {
+                title: 'Topo'
+            },
+            gray: {
+                title: 'Gray'
+            },
+            oceans: {
+                title: 'Oceans'
+            },
+            'national-geographic': {
+                title: 'Nat Geo'
+            },
+            osm: {
+                title: 'Open Street Map'
+            }
+*/
+```
+3. **It is recommended when getting started to not delete code right away. By commenting the code you have something you can refer back to.**
 
 ###  Implementing your custom basemaps
-1. Uncomment the section of code for custom basemaps
+1. Remove the Block Comment in the example section of `\viewer\js\config\basemaps.js` for custom basemaps. 
+``` javascript
+// examples of custom basemaps
 
- a) At line 47 delete ``` /* ```
+            streets: {
 
- b) At line 95 delete ``` */ ```
 
-2. Now you can simply replace url's and begin testing. Although before you begin deleting anything look over the examples that come with the template.
-
- a) **streets** - This example uses a single url. Also notice this name matches a string in the      **basemapToShow** array on line 15. This is important because the name given to the function must correspond to a name in the array. For example;
+                title: 'Streets',
+                basemap: new Basemap({
+                    id: 'streets',
+                    layers: [new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer'
+                    })]
+                })
+            },
+            satellite: {
+                title: 'Satellite',
+                basemap: new Basemap({
+                    id: 'satellite',
+                    layers: [new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
+                    })]
+                })
+            },
+            hybrid: {
+                title: 'Hybrid',
+                basemap: new Basemap({
+                    id: 'hybrid',
+                    layers: [new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
+                    }), new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer',
+                        isReference: true,
+                        displayLevels: [0, 1, 2, 3, 4, 5, 6, 7]
+                    }), new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer',
+                        isReference: true,
+                        displayLevels: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+                    })]
+                })
+            },
+            lightGray: {
+                title: 'Light Gray Canvas',
+                basemap: new Basemap({
+                    id: 'lightGray',
+                    layers: [new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer'
+                    }), new BasemapLayer({
+                        url: 'http://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer',
+                        isReference: true
+                    })]
+                })
+            }
+```
+2. Replace `title:` and `id:` and `url:` as necessary to match the custom basemaps array you want to display.
+ a) Special note about the basemap function name - Notice this name matches a string in the `basemapToShow:[]`. This is important because the name given to the function must correspond to a name in the array. For example;
 
 ```javascript
 streets: {
@@ -43,11 +112,14 @@ streets: {
             },
 ```
 
-**Note:** If you were to change the function name from **streets** to **streetscustom** then you would also need to add or change the name in the **basemapsToShow** array to match the name of your function. An example of how this might be done is below.
+**Note:** If you were to change the function name from `streets:{}` to `streetscustom:{}` then you would also need to add or change the name in the `basemapsToShow:[]` array to match the name of your function. An example of how this might be done is below.
 
 #### Example configuration to use custom basemaps displayed in the Basemap Gallery
 
 ```javascript
+// at CMV version 1.3.0 the three defines below are included and commented out.
+// uncomment each define to use custom basemaps
+// at CMV v1.2.0 you will need to add the following in define([], and in function()
 define([
     'esri/dijit/Basemap',
     'esri/dijit/BasemapLayer'
