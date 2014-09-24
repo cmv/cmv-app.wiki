@@ -256,6 +256,32 @@ geocoder: {
     }
 },
 ```
+If the width of the search box for the geocoder widget is not wide enough you can alter `viewer\js\gis\dijit\Geocoder\css\Geocoder.css`
+
+Try using (or altering) both of the width values below that will work for your implementation
+``` css
+.gis_GeocoderDijit .searchContainer {
+	position: absolute;
+	top: 0;
+	left: 100%;
+	width: 250px;
+}
+.gis_GeocoderDijit .esriGeocoderResults {
+	display: none;
+	z-index: 99;
+	width: 279px;
+	position: absolute;
+	left: 0;
+	top: 100%;
+	margin: -3px 0 0 -31px;
+	border: 1px solid #57585A;
+	border-top: 0;
+	padding: 0;
+	background: #fff;
+	-webkit-border-radius: 0 0 5px 5px;
+	border-radius: 0 0 5px 5px;
+}
+```
 #### Example Config Object for custom Geocoder
 ``` javascript
 geocoder: {
