@@ -18,6 +18,7 @@ This offers flexibility if you want to deploy more than one CMV on your site by 
 
 ### Map Options
 * set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information.
+* CMV uses the compact build of the ArcGIS JavaScript API. This effects the `showAttribution:` option where the compact build sets it to `false` by default. The result is that your copyright information will not be displayed on the map. In `mapOptions:` add `showAttribution: true` to override the default setting when using the compact build of the API.
 
 #### Important Chrome Browser Tweak
 If you notice or experience the map or the application flashing while zooming in & out, or panning here is a workaround.
@@ -30,7 +31,8 @@ mapOptions: {
    navigationMode: 'classic',
    center: [-84.138794, 39.055701],
    zoom: 11,
-   sliderStyle: 'small'
+   sliderStyle: 'small',
+   showAttribution: true
 }
 ```
 Here is a [link](https://developers.arcgis.com/javascript/jsapi/map-amd.html#navigationmode) to the ArcGIS Javascript API docs for a more detailed explanation.
@@ -42,7 +44,8 @@ mapOptions: {
    basemap: 'streets',
    center: [-98, 40],
    zoom: 5,
-   sliderStyle: 'small'
+   sliderStyle: 'small',
+   showAttribution: true
 }
 ```
 #### Example: mapOptions using a custom basemap:
