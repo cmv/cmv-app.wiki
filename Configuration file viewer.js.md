@@ -66,7 +66,8 @@ mapOptions: {
         }
     }),
     zoom: 5,
-    sliderStyle: 'small'
+    sliderStyle: 'small',
+    showAttribution: true
 }
 ```
 
