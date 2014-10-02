@@ -17,8 +17,8 @@ This offers flexibility if you want to deploy more than one CMV on your site by 
 ### Default Map Click Mode
 
 ### Map Options
-* set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for more information.
-* CMV uses the compact build of the ArcGIS JavaScript API. This effects the `showAttribution:` option where the compact build sets it to `false` by default. The result is that your copyright information will not be displayed on the map. In `mapOptions:` add `showAttribution: true` to override the default setting when using the compact build of the API.
+* set initial basemap, initial map center, zoom level, and sliderStyle. See [Map Constructor](https://developers.arcgis.com/javascript/jsapi/map-amd.html#map1) parameters for all of the options available.
+* **Copyright Note For Your Map Services:** CMV uses the compact build of the ArcGIS JavaScript API. This effects the `showAttribution:` option where the compact build sets it to `false` by default. The result is that your copyright information will not be displayed on the map. In `mapOptions:{}` add `showAttribution: true` to override the default setting when using the compact build of the API. See the three examples below on how to use `showAttribution:` if you need to display a copyright with your map services.
 
 #### Important Chrome Browser Tweak
 If you notice or experience the map or the application flashing while zooming in & out, or panning here is a workaround.
@@ -521,7 +521,7 @@ streetview: {
 
 ---
 ### TOC
-The TOC widget was replaced by the LayerControl widget at v1.3.0 but is still available
+The TOC widget was replaced by the LayerControl widget at v1.3.0 but is still available. However it may be deprecated in a future CMV release.
 #### Example Config Object
 ``` javascript
 TOC: {
