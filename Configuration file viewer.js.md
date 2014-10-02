@@ -385,7 +385,7 @@ legend: {
 ---
 ### locateButton
 This widget is a wrapper around [LocateButton] (https://developers.arcgis.com/javascript/jsapi/locatebutton-amd.html).
-Centers map to user's location. Can suppress GPS data that can appear in a [InfoTemplate] (https://developers.arcgis.com/javascript/jsapi/infotemplate-amd.html)
+Centers map to user's location. You can suppress GPS data that will appear in a [InfoTemplate] (https://developers.arcgis.com/javascript/jsapi/infotemplate-amd.html)
 #### Example Config Object
 ``` javascript
 locateButton: {
@@ -402,6 +402,11 @@ locateButton: {
       highlightLocation: true,
       // move map when new GPS location is obtained
       useTracking: true,
+      // uncomment the next block if you want the user's location to appear on the map when app loads
+      // end-user may have to allow permissions within the browser to interact with app's location request
+      /*startup: function(){
+            this.locate();
+      },*/
       geolocationOptions: {
          maximumAge: 0,
          timeout: 15000,
