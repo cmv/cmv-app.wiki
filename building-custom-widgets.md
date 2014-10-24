@@ -35,3 +35,4 @@ Refer to existing core CMV widgets to help you build your new widget. The skelet
 These links are helpful for those unfamiliar with dijits.
 * [Creating Custom Widgets](http://dojotoolkit.org/documentation/tutorials/1.8/recipes/custom_widget/)
 * [Creating templated widgets](http://dojotoolkit.org/documentation/tutorials/1.8/templated/)
+* [ESRI custom widget tutorial](https://developers.arcgis.com/javascript/jshelp/intro_custom_dijit.html)
