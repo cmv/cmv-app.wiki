@@ -1,7 +1,11 @@
-The viewer has this structure:
+__DRAFT__ - prepping this page for next release based on develop branch.
+
+CMV has this structure:
 
 ```
+├── viewer
 ├── css
+│   └── theme
 ├── images
 ├── js
 │   ├── config
