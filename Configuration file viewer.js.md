@@ -251,7 +251,7 @@ The search can be conducted on:
 
 Modify `\config\find.js` to query layers.
 
-More details about the find widget can be found [here](Configuration-file-find.js).
+More details about the find widget can be found [here](https://github.com/cmv/cmv-app/wiki/Widget-find.js).
 
 ---
 ### geocoder
