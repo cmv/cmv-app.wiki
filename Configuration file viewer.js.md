@@ -6,7 +6,7 @@ Set esri config options you may need such as proxy
 
 
 ### Set Page Title, Header and Subheader
-In CMV v1.3.0 you can modify `viewer/js/config/viewer.js` to override the default settings in `viewer/index.html` 
+You can modify `viewer/js/config/viewer.js` to override the default settings in `viewer/index.html` 
 
 In `return{}` add 
 ``` javascript
@@ -315,7 +315,7 @@ geocoder: {
 		mapRightClickMenu: true,
 		geocoderOptions: {
 			autoComplete: true,
-			arcgisGeocoder: true, //if true a pick list showing your custom geocoder below and the ESRI widget will appear for the end user to select
+			arcgisGeocoder: true, //if true a pick list showing your custom geocoder(s) below and the ESRI widget will appear for the end user to select
 				zoomScale: 1000,
 				placeholder: 'Search for an address',
 				// name below will appear in widget pick list if arcgisGeocoder:true
