@@ -122,7 +122,7 @@ streets: {
 // at CMV v1.2.0 you will need to add the following in define([], and in function()
 define([
     'esri/dijit/Basemap',
-    'esri/dijit/BasemapLayer'
+    'esri/dijit/BasemapLayer',
     'esri/layers/osm'
 ], function (Basemap, BasemapLayer, osm) {
     return {
