@@ -98,7 +98,7 @@ Widgets can have the following properties:
     //load this widget definition
 	include: true,
 	
-	//can be: floating, titlePane, map, domNode, invisible
+	//can be: floating, titlePane, contentPane, map, domNode, invisible
 	type: 'titlePane',
        // titlePane type can undock from sidebar allowing user to position widget within browser 
         canFloat: true
