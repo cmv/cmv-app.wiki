@@ -1,9 +1,10 @@
-### Introduction
-The main idea of the viewer it to provide a simple, fast, and configurable javascript viewer. Given the vast and varied use cases for a map viewers, it is impossible to create a single viewer that will meet everyones needs. This viewer aims to be an extensible starting point as well as teach modular, clean coding techniques for creating your own widgets/tools.
+# Documentation for CMV - The Configurable Map Viewer
 
-### Contents
-1. [The file Structure.](wiki/The-file-structure)
-2. [The config file (config/viewer.js).](wiki/Configuration-file-viewer.js)
-3. [The controller (Controller.js).](wiki/The-controller.js-file)
-4. [Building custom widgets.](wiki/building-custom-widgets)
-5. [Syncing your fork](https://github.com/DavidSpriggs/ConfigurableViewerJSAPI/wiki/Syncing-your-fork-with-upstream-changes)
+## Read The Docs
+Use the [documentation](https://docs.cmv.io/) for getting started and guidance on configuring your application. The initial documentation is sparse. Please help make it better by contributing over at the [cmv documentation repo](https://github.com/cmv/cmv-docs).
+
+## Ask Questions
+Visit [gis.stackexchange.com[(https://gis.stackexchange.com/tag/cmv) is the prime destination for our Frequently Asked Questions (FAQs). Please ask questions, answer questions and help new developers get more comfortable with CMV.
+
+## Join the Chat Room
+Lots of us in CMV community hang out in the chat room on [Gitter](https://gitter.im/cmv/cmv-app/). Feel free to hangout with us, answer questions and throw out ideas.
